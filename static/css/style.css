@@ -1,0 +1,61 @@
+:root {
+  --agri-green: #1e7145;
+  --agri-green-dark: #14512f;
+  --agri-light: #eef7f0;
+}
+
+body {
+  background-color: var(--agri-light);
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.navbar {
+  background: linear-gradient(90deg, var(--agri-green-dark), var(--agri-green));
+}
+
+.hero {
+  background: linear-gradient(135deg, var(--agri-green), var(--agri-green-dark));
+  color: #fff;
+}
+
+.card {
+  border: none;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  transition: transform 0.2s ease-in-out;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.btn-success {
+  background-color: var(--agri-green);
+  border-color: var(--agri-green);
+}
+
+.btn-success:hover {
+  background-color: var(--agri-green-dark);
+  border-color: var(--agri-green-dark);
+}
+
+.result-card {
+  background-color: #fff;
+}
+
+.uploaded-preview {
+  max-height: 260px;
+  object-fit: cover;
+}
+
+.history-thumb {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+footer {
+  color: #6c757d;
+}

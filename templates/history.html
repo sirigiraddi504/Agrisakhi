@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}History{% endblock %}
+{% block content %}
+<h2 class="mb-4"><i class="fa-solid fa-clock-rotate-left text-success"></i> Prediction History</h2>
+
+<ul class="nav nav-tabs" id="historyTabs" role="tablist">
+  <li class="nav-item" role="presentation">
+    <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#cropTab" type="button">Crop Recommendations</button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#diseaseTab" type="button">Disease Detections</button>
+  </li>
+</ul>
+
+<div class="tab-content mt-3">
+  <div class="tab-pane fade show active" id="cropTab">
+    {% if crop_rows %}
+    <div class="table-responsive">
+      <table class="table table-striped align-middle">
+        <thead>
+          <tr>
+            <th>Date</th><th>N</th><th>P</th><th>K</th><th>Temp</th><th>Humidity</th>
+            <th>pH</th><th>Rainfall</th><th>Recommended Crop</th><th>Confidence</th><th></th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for row in crop_rows %}
+          <tr>
+            <td>{{ row.created_at }}</td>
+            <td>{{ row.nitrogen }}</td>
+            <td>{{ row.phosphorus }}</td>
+            <td>{{ row.potassium }}</td>
+            <td>{{ row.temperature }}</td>
+            <td>{{ row.humidity }}</td>
+            <td>{{ row.ph }}</td>
+            <td>{{ row.rainfall }}</td>
+            <td><strong>{{ row.recommended_crop | capitalize }}</strong></td>
+            <td>{{ row.confidence }}%</td>
+            <td><a href="{{ url_for('result_permalink', kind='crop', row_id=row.id) }}" class="btn btn-sm btn-outline-success">View</a></td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+      <p class="text-muted">No crop recommendations yet.</p>
+    {% endif %}
+  </div>
+
+  <div class="tab-pane fade" id="diseaseTab">
+    {% if disease_rows %}
+    <div class="table-responsive">
+      <table class="table table-striped align-middle">
+        <thead>
+          <tr><th>Date</th><th>Image</th><th>Disease Detected</th><th>Confidence</th><th></th></tr>
+        </thead>
+        <tbody>
+        {% for row in disease_rows %}
+          <tr>
+            <td>{{ row.created_at }}</td>
+            <td><img src="{{ url_for('static_uploads', filename=row.image_filename) }}" class="history-thumb" alt="leaf"></td>
+            <td>{{ row.disease_detected }}</td>
+            <td>{{ row.confidence }}%</td>
+            <td><a href="{{ url_for('result_permalink', kind='disease', row_id=row.id) }}" class="btn btn-sm btn-outline-success">View</a></td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+      <p class="text-muted">No disease detections yet.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

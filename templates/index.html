@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<div class="hero rounded-4 p-5 mb-5 text-center">
+  <h1 class="display-5 fw-bold"><i class="fa-solid fa-leaf"></i> Agri Sakhi</h1>
+  <p class="lead">Intelligent Agriculture System &mdash; AI-powered crop recommendation and plant disease detection</p>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="card h-100 feature-card">
+      <div class="card-body text-center">
+        <i class="fa-solid fa-wheat-awn fa-3x mb-3 text-success"></i>
+        <h4>Crop Recommendation</h4>
+        <p>Enter your soil nutrients (N, P, K), pH, temperature, humidity, and rainfall
+           to get a data-driven crop recommendation powered by a Random Forest model.</p>
+        <a href="{{ url_for('crop_prediction') }}" class="btn btn-success">Get Recommendation</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card h-100 feature-card">
+      <div class="card-body text-center">
+        <i class="fa-solid fa-camera fa-3x mb-3 text-success"></i>
+        <h4>Disease Detection</h4>
+        <p>Upload a photo of a plant leaf and let our MobileNetV2-based deep
+           learning model identify possible diseases along with treatment advice.</p>
+        <a href="{{ url_for('disease_detection') }}" class="btn btn-success">Detect Disease</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row mt-5 text-center">
+  <div class="col-md-4">
+    <i class="fa-solid fa-chart-line fa-2x text-success mb-2"></i>
+    <h6>Data-Driven</h6>
+    <p class="small text-muted">Recommendations based on real agricultural data patterns.</p>
+  </div>
+  <div class="col-md-4">
+    <i class="fa-solid fa-bolt fa-2x text-success mb-2"></i>
+    <h6>Fast &amp; Simple</h6>
+    <p class="small text-muted">Get results in seconds, right from your browser.</p>
+  </div>
+  <div class="col-md-4">
+    <i class="fa-solid fa-database fa-2x text-success mb-2"></i>
+    <h6>History Tracking</h6>
+    <p class="small text-muted">All predictions are saved so you can review them later.</p>
+  </div>
+</div>
+{% endblock %}

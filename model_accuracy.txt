@@ -1,0 +1,31 @@
+Agri Sakhi - Crop Recommendation Model (Random Forest)
+=======================================================
+Dataset used     : crop_dataset_sample.csv (bundled sample)
+Training samples : 65
+Test samples     : 17
+Number of crops  : 16
+Test Accuracy    : 100.00%
+
+Classification report:
+              precision    recall  f1-score   support
+
+       apple       1.00      1.00      1.00         1
+   blackgram       1.00      1.00      1.00         1
+    chickpea       1.00      1.00      1.00         1
+     coconut       1.00      1.00      1.00         2
+      cotton       1.00      1.00      1.00         1
+      grapes       1.00      1.00      1.00         1
+        jute       1.00      1.00      1.00         1
+ kidneybeans       1.00      1.00      1.00         1
+      lentil       1.00      1.00      1.00         1
+       maize       1.00      1.00      1.00         1
+   mothbeans       1.00      1.00      1.00         1
+    mungbean       1.00      1.00      1.00         1
+      orange       1.00      1.00      1.00         1
+      papaya       1.00      1.00      1.00         1
+  pigeonpeas       1.00      1.00      1.00         1
+        rice       1.00      1.00      1.00         1
+
+    accuracy                           1.00        17
+   macro avg       1.00      1.00      1.00        17
+weighted avg       1.00      1.00      1.00        17

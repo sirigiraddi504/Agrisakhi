@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Disease Detection{% endblock %}
+{% block content %}
+<h2 class="mb-4"><i class="fa-solid fa-camera text-success"></i> Plant Disease Detection</h2>
+
+<div class="row">
+  <div class="col-lg-5">
+    <div class="card p-4">
+      <form method="POST" enctype="multipart/form-data">
+        <label class="form-label">Upload a leaf image (PNG/JPG/JPEG)</label>
+        <input type="file" class="form-control" name="leaf_image" accept="image/png, image/jpeg" required>
+        <button type="submit" class="btn btn-success mt-4 w-100">
+          <i class="fa-solid fa-magnifying-glass"></i> Analyze Image
+        </button>
+      </form>
+      {% if image_url %}
+        <div class="mt-4 text-center">
+          <img src="{{ image_url }}" class="img-fluid rounded uploaded-preview" alt="Uploaded leaf">
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    {% if result %}
+    <div class="card p-4 result-card h-100">
+      <h4 class="text-success"><i class="fa-solid fa-circle-check"></i> Detected: {{ result.disease }}</h4>
+      <p class="mb-1"><strong>Confidence:</strong> {{ result.confidence }}%</p>
+      <div class="progress mb-3" style="height: 10px;">
+        <div class="progress-bar bg-success" style="width: {{ result.confidence }}%;"></div>
+      </div>
+      <p><strong>Description:</strong> {{ result.description }}</p>
+      <p><strong>Prevention / Treatment:</strong> {{ result.advice }}</p>
+      <hr>
+      <h6>Other possible matches</h6>
+      <ul class="list-group list-group-flush">
+        {% for disease, conf in result.top3 %}
+          <li class="list-group-item d-flex justify-content-between">
+            <span>{{ disease }}</span><span>{{ conf }}%</span>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% else %}
+    <div class="card p-4 h-100 d-flex align-items-center justify-content-center text-center text-muted">
+      <i class="fa-solid fa-leaf fa-3x mb-3"></i>
+      <p>Upload a leaf image to detect possible plant diseases.</p>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

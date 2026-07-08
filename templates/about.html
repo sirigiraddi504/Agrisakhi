@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+<h2 class="mb-4"><i class="fa-solid fa-circle-info text-success"></i> About Agri Sakhi</h2>
+
+<div class="card p-4">
+  <p>
+    <strong>Agri Sakhi: Intelligent Agriculture System</strong> is an AI-powered platform
+    that helps farmers make informed decisions through two integrated modules:
+  </p>
+  <ul>
+    <li><strong>Crop Recommendation</strong> &mdash; a Random Forest classifier trained on
+        soil nutrients (N, P, K), pH, temperature, humidity, and rainfall to suggest the
+        most suitable crop.</li>
+    <li><strong>Plant Disease Detection</strong> &mdash; a MobileNetV2-based convolutional
+        neural network (transfer learning) that identifies plant diseases from leaf images
+        and provides prevention/treatment guidance.</li>
+  </ul>
+  <p>Built with Python, Flask, scikit-learn, TensorFlow/Keras, SQLite, and Bootstrap.</p>
+  <p class="text-muted">Developed as part of a Bachelor of Engineering project at
+     Jain College of Engineering and Technology, Hubballi (VTU, Belagavi).</p>
+</div>
+{% endblock %}

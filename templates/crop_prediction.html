@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Crop Recommendation{% endblock %}
+{% block content %}
+<h2 class="mb-4"><i class="fa-solid fa-wheat-awn text-success"></i> Crop Recommendation</h2>
+
+<div class="row">
+  <div class="col-lg-6">
+    <div class="card p-4">
+      <form method="POST">
+        <div class="row g-3">
+          <div class="col-6">
+            <label class="form-label">Nitrogen (N)</label>
+            <input type="number" step="any" class="form-control" name="N" value="{{ form_values.get('N','') }}" required>
+          </div>
+          <div class="col-6">
+            <label class="form-label">Phosphorus (P)</label>
+            <input type="number" step="any" class="form-control" name="P" value="{{ form_values.get('P','') }}" required>
+          </div>
+          <div class="col-6">
+            <label class="form-label">Potassium (K)</label>
+            <input type="number" step="any" class="form-control" name="K" value="{{ form_values.get('K','') }}" required>
+          </div>
+          <div class="col-6">
+            <label class="form-label">Temperature (&deg;C)</label>
+            <input type="number" step="any" class="form-control" name="temperature" value="{{ form_values.get('temperature','') }}" required>
+          </div>
+          <div class="col-6">
+            <label class="form-label">Humidity (%)</label>
+            <input type="number" step="any" class="form-control" name="humidity" value="{{ form_values.get('humidity','') }}" required>
+          </div>
+          <div class="col-6">
+            <label class="form-label">Soil pH</label>
+            <input type="number" step="any" class="form-control" name="ph" value="{{ form_values.get('ph','') }}" required>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Rainfall (mm)</label>
+            <input type="number" step="any" class="form-control" name="rainfall" value="{{ form_values.get('rainfall','') }}" required>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-success mt-4 w-100">
+          <i class="fa-solid fa-magnifying-glass-chart"></i> Recommend Crop
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    {% if result %}
+    <div class="card p-4 result-card h-100">
+      <h4 class="text-success"><i class="fa-solid fa-circle-check"></i> Recommended Crop: {{ result.crop | capitalize }}</h4>
+      <p class="mb-1"><strong>Confidence:</strong> {{ result.confidence }}%</p>
+      <div class="progress mb-3" style="height: 10px;">
+        <div class="progress-bar bg-success" style="width: {{ result.confidence }}%;"></div>
+      </div>
+      <p>{{ result.info }}</p>
+      <hr>
+      <h6>Other close matches</h6>
+      <ul class="list-group list-group-flush">
+        {% for crop, conf in result.top3 %}
+          <li class="list-group-item d-flex justify-content-between">
+            <span>{{ crop | capitalize }}</span><span>{{ conf }}%</span>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% else %}
+    <div class="card p-4 h-100 d-flex align-items-center justify-content-center text-center text-muted">
+      <i class="fa-solid fa-seedling fa-3x mb-3"></i>
+      <p>Fill in the soil and climate parameters to get a crop recommendation.</p>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
